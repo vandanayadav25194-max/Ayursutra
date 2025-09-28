@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero">
+    <h1>🌿 AI Dosha Checker</h1>
+    <p>Discover your Ayurvedic constitution with our intelligent Dosha analyzer.</p>
+</section>
+
+<!-- Dosha Form -->
+<div class="dosha-container">
+    <form method="POST" class="dosha-form glass">
+        <!-- Energy -->
+        <div class="form-group">
+            <label>⚡ Energy Level</label>
+            <select name="energy" required>
+                <option value="" disabled selected hidden>Select Energy</option>
+                <option value="5">High</option>
+                <option value="10">Moderate</option>
+                <option value="15">Low</option>
+            </select>
+        </div>
+
+        <!-- Digestion -->
+        <div class="form-group">
+            <label>🔥 Digestion Quality</label>
+            <select name="digestion" required>
+                <option value="" disabled selected hidden>Select Digestion</option>
+                <option value="5">Fast</option>
+                <option value="10">Normal</option>
+                <option value="15">Slow</option>
+            </select>
+        </div>
+
+        <!-- Sleep -->
+        <div class="form-group">
+            <label>😴 Sleep Pattern</label>
+            <select name="sleep" required>
+                <option value="" disabled selected hidden>Select Sleep</option>
+                <option value="5">Light</option>
+                <option value="10">Normal</option>
+                <option value="15">Heavy</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn-submit">✨ Check My Dosha</button>
+    </form>
+</div>
+
+<!-- Result Card (Dynamic Example) -->
+{% if dosha_result %}
+<div class="result-container">
+    <div class="result-card">
+        <h2>🔮 Your Dominant Dosha</h2>
+        <p>✨ {{ dosha_result }}</p>
+        <p class="tip">💡 Follow personalized routines to balance your dosha.</p>
+    </div>
+</div>
+{% endif %}
+
+
+<!-- Styles -->
+<style>
+    body {
+        font-family: "Poppins", sans-serif;
+        background: #f0f4f8;
+        margin: 0;
+        color: #111;
+    }
+
+    /* Hero */
+    .hero {
+        text-align: center;
+        padding: 20px 20px;
+        background: linear-gradient(135deg, #0d9488, #14b8a6, #22d3ee);
+        color: white;
+
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        animation: fadeIn 1.5s ease;
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .hero p {
+        font-size: 1.25rem;
+        opacity: 0.9;
+    }
+
+    /* Dosha Form */
+    .dosha-container {
+        display: flex;
+        justify-content: center;
+        margin: 50px auto;
+        padding: 20px;
+    }
+
+    .dosha-form {
+        width: 100%;
+        max-width: 650px;
+        background: rgba(255, 255, 255, 0.85);
+        border-radius: 25px;
+        padding: 45px 30px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(12px);
+        animation: slideUp 1s ease;
+        transition: transform 0.3s ease;
+    }
+
+    .dosha-form:hover {
+        transform: translateY(-5px);
+    }
+
+    /* Form Groups */
+    .form-group {
+        margin-bottom: 25px;
+        position: relative;
+    }
+
+    .form-group label {
+        font-weight: 600;
+        color: #0d9488;
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    .form-group select {
+        width: 100%;
+        padding: 14px 16px;
+        border-radius: 12px;
+        border: 2px solid #e5e7eb;
+        font-size: 1rem;
+        background: #fff;
+        transition: all 0.3s ease;
+    }
+
+    .form-group select:focus {
+        border-color: #14b8a6;
+        box-shadow: 0 0 10px rgba(20, 184, 166, 0.3);
+        outline: none;
+    }
+
+    /* Button */
+    .btn-submit {
+        width: 100%;
+        padding: 16px;
+        border-radius: 15px;
+        border: none;
+        background: linear-gradient(135deg, #0d9488, #14b8a6);
+        color: white;
+        font-size: 1.15rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-3px);
+        background: linear-gradient(135deg, #0f766e, #0d9488);
+    }
+
+    /* Result Card */
+    .result-container {
+        display: flex;
+        justify-content: center;
+        margin-top: 50px;
+    }
+
+    .result-card {
+        background: #fff;
+        border-radius: 25px;
+        padding: 35px 30px;
+        max-width: 600px;
+        width: 100%;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        animation: fadeIn 1s ease;
+    }
+
+    .result-card h2 {
+        color: #0d9488;
+        margin-bottom: 20px;
+    }
+
+    .result-card p {
+        font-size: 1rem;
+        margin: 10px 0;
+        color: #333;
+    }
+
+    .result-card .tip {
+        margin-top: 15px;
+        font-style: italic;
+        color: #166534;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+{% endblock %}

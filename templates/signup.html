@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | AyurSutra</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='signup.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <div class="left-section">
+            <h1>Create your AyurSutra account 🚀</h1>
+            <p>Manage your Panchakarma therapies, patient records, and wellness journey.</p>
+
+            <i class="fas fa-check"></i>
+            <strong>Track your therapies</strong>
+            <p>Keep a record of your sessions and progress over time.</p>
+
+            <i class="fas fa-check"></i>
+            <strong>Schedule appointments</strong>
+            <p>Book and manage therapy sessions easily.</p>
+
+            <i class="fas fa-check"></i>
+            <strong>Personalized health insights</strong>
+            <p>Get insights tailored to your body type and progress.</p>
+
+            <i class="fas fa-check"></i>
+            <strong>Notifications & reminders</strong>
+            <p>Never miss a therapy session with real-time alerts.</p>
+
+            <i class="fas fa-check"></i>
+            <strong>Secure patient data</strong>
+            <p>Your records and personal info are safely stored.</p>
+        </div>
+
+        <div class="right-section">
+            <h1>Sign up to AyurSutra</h1>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <script>
+                {% for category, message in messages %}
+                alert("{{ message }}");
+                {% if "Redirecting to login" in message %}
+                window.location.href = "{{ url_for('login') }}";
+                {% endif %}
+                {% endfor %}
+            </script>
+            {% endif %}
+            {% endwith %}
+
+            {% if error_message %}
+            <script>
+                alert("{{ error_message }}");
+            </script>
+            {% endif %}
+
+            {% if success_message %}
+            <script>
+                alert("{{ success_message }}");
+                window.location.href = "{{ url_for('login') }}";
+            </script>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('signup') }}">
+                <div class="form-group">
+                    <label for="email">Email*</label>
+                    <input type="email" name="email" id="email" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password*</label>
+                    <input type="password" name="password" id="password" placeholder="Password" required>
+                </div>
+                <div class="form-group">
+                    <label for="username">Username*</label>
+                    <input type="text" name="username" id="username" placeholder="Username" required>
+                </div>
+                <div class="form-group">
+                    <label for="role">Select Role*</label>
+                    <select name="role" id="role" required onchange="toggleFields()">
+                        <option value="patient">Patient</option>
+                        <option value="doctor">doctor</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="classCodeField" style="display: none;">
+                    <label for="class_code">doctor Code*</label>
+                    <input type="text" name="class_code" id="class_code" placeholder="Enter doctor Code">
+                </div>
+
+                <div class="form-group" id="secretKeyField" style="display: none;">
+                    <label for="secret_key">Admin Secret Key*</label>
+                    <input type="text" name="admin_secret" placeholder="Enter Admin Key">
+                </div>
+
+                <button type="submit" class="btn">Continue</button>
+            </form>
+
+            <script>
+                function toggleFields() {
+                    let role = document.getElementById("role").value;
+                    document.getElementById("classCodeField").style.display = role === "doctor" ? "block" : "none";
+                    document.getElementById("secretKeyField").style.display = role === "admin" ? "block" : "none";
+                }
+            </script>
+        </div>
+    </div>
+</body>
+
+</html>

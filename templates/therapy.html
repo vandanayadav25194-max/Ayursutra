@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AyurSutra Therapy Planner</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Base */
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f9fbff, #eef4ff);
+            color: #222;
+            overflow-x: hidden;
+        }
+
+        /* Header / Hero */
+        header {
+            background: linear-gradient(120deg, #003366, #0077cc, #00c6ff);
+            padding: 4rem 2rem;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header h1 {
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            letter-spacing: -0.5px;
+            animation: fadeInDown 1s ease;
+        }
+
+        header p {
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        /* Decorative floating orbs */
+        header::before,
+        header::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            top: -100px;
+            left: -100px;
+            animation: float 10s infinite linear;
+        }
+
+        header::after {
+            top: auto;
+            bottom: -120px;
+            left: auto;
+            right: -120px;
+            animation-duration: 12s;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Search */
+        .search-bar {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+
+        .search-bar input {
+            width: 100%;
+            max-width: 500px;
+            padding: 1rem 1.2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            outline: none;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .search-bar input:focus {
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Features */
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            padding: 2rem;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0, 119, 204, 0.1), rgba(0, 198, 255, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-card h2 {
+            margin: 0 0 0.6rem;
+            font-size: 1.3rem;
+            color: #003366;
+        }
+
+        .feature-card p {
+            margin: 0;
+            color: #555;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 18px;
+            max-width: 750px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+            animation: slideUp 0.4s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            color: #004080;
+            font-size: 1.6rem;
+        }
+
+        .close-btn {
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.2s;
+        }
+
+        .close-btn:hover {
+            color: #000;
+        }
+
+        .modal section {
+            margin-top: 1.2rem;
+        }
+
+        .modal section h3 {
+            margin-bottom: 0.6rem;
+            color: #003366;
+            font-weight: 600;
+        }
+
+        .modal section p,
+        .modal section li {
+            color: #444;
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(30px);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(60px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .feature-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>AyurSutra Therapy Planner</h1>
+        <p>Holistic Healing | Personalized Care | Smart Reminders</p>
+    </header>
+
+    <div class="container">
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="🔍 Search therapy plans...">
+        </div>
+
+        <div class="feature-list" id="featureList"></div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="featureModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle"></h2>
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+            </div>
+            <section>
+                <h3>Details</h3>
+                <p id="modalDetails"></p>
+            </section>
+            <section>
+                <h3>Assignments / Recommendations</h3>
+                <ul id="modalAssignments"></ul>
+            </section>
+            <section>
+                <h3>Alerts</h3>
+                <ul id="modalAlerts"></ul>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        const therapies = [
+            {
+                id: 1,
+                title: "Therapy Planner",
+                desc: "Assign Panchakarma procedures, set duration, and allocate therapist.",
+                details: "Personalized therapy planning for each patient with procedure timelines.",
+                assignments: [
+                    "Panchakarma: Virechana – 7 days",
+                    "Therapist: Dr. Kavita Rao"
+                ],
+                alerts: ["Therapy completion in 2 days", "Next follow-up scheduled"]
+            },
+            {
+                id: 2,
+                title: "Diet & Lifestyle Recommendations",
+                desc: "Custom diet and lifestyle adjustments for holistic care.",
+                details: "Dietary adjustments and yoga routines tailored for patient’s dosha.",
+                assignments: [
+                    "Diet: Warm herbal teas, avoid fried food",
+                    "Lifestyle: Morning yoga, 20 min meditation"
+                ],
+                alerts: ["Check adherence in next visit"]
+            },
+            {
+                id: 3,
+                title: "Alerts & Reminders",
+                desc: "Stay on track with timely therapy and medication reminders.",
+                details: "Automated system alerts for follow-ups, refills, and therapy completion.",
+                assignments: [
+                    "Medicine: Triphala – refill in 5 days",
+                    "Follow-up: Online consultation next week"
+                ],
+                alerts: ["Medicine refill reminder", "Therapy cycle completion notice"]
+            }
+        ];
+
+        const listEl = document.getElementById("featureList");
+        const modal = document.getElementById("featureModal");
+
+        function renderFeatures(filter = "") {
+            listEl.innerHTML = "";
+            therapies
+                .filter(f => f.title.toLowerCase().includes(filter.toLowerCase()))
+                .forEach(f => {
+                    const card = document.createElement("div");
+                    card.className = "feature-card";
+                    card.innerHTML = `
+          <h2>${f.title}</h2>
+          <p>${f.desc}</p>
+        `;
+                    card.onclick = () => openModal(f);
+                    listEl.appendChild(card);
+                });
+        }
+
+        function openModal(feature) {
+            document.getElementById("modalTitle").innerText = feature.title;
+            document.getElementById("modalDetails").innerText = feature.details;
+            document.getElementById("modalAssignments").innerHTML =
+                feature.assignments.map(a => `<li>${a}</li>`).join("");
+            document.getElementById("modalAlerts").innerHTML =
+                feature.alerts.map(a => `<li>${a}</li>`).join("");
+            modal.style.display = "flex";
+        }
+
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            renderFeatures(e.target.value);
+        });
+
+        window.onclick = (e) => {
+            if (e.target === modal) closeModal();
+        };
+
+        renderFeatures();
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='login/style.css') }}">
+  <title>Login Page | Caged Coder</title>
+</head>
+
+<body>
+  <div class="container" id="container">
+    <!-- Doctor Login Form -->
+    <div class="form-container sign-up">
+      <form id="Doctor-login-form" method="POST" action="{{ url_for('login') }}">
+        <h1>Doctor Login</h1>
+        <div class="social-icons">
+          <a href="#" class="icon"><i class="fa-brands fa-google-plus-g"></i></a>
+          <a href="#" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="icon"><i class="fa-brands fa-github"></i></a>
+          <a href="#" class="icon"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+        <span>Enter your details to login</span>
+
+        <!-- IMPORTANT: names must be 'username' and 'password'. IDs can be anything. -->
+        <input type="text" placeholder="Username" name="username" id="username2" required />
+        <input type="password" placeholder="Password" name="password" id="password2" required />
+
+        <!-- Tell the backend this is doctor login -->
+        <input type="hidden" name="role" value="doctor">
+
+        <button type="submit">Login</button><br>
+        <h1><span>New user? <a href="{{ url_for('signup') }}">Sign up</a></span></h1>
+      </form>
+    </div>
+
+    <!-- Patient Login Form -->
+    <div class="form-container sign-in">
+      <form id="patient-login-form" method="POST" action="{{ url_for('login') }}">
+        <h1>Patient Login</h1>
+        <div class="social-icons">
+          <a href="#" class="icon"><i class="fa-brands fa-google-plus-g"></i></a>
+          <a href="#" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="icon"><i class="fa-brands fa-github"></i></a>
+          <a href="#" class="icon"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+
+        <!-- IMPORTANT: names must be 'username' and 'password' -->
+        <input type="text" placeholder="Username" name="username" id="username" required />
+        <input type="password" placeholder="Password" name="password" id="password" required />
+
+        <!-- Tell the backend this is patient login -->
+        <input type="hidden" name="role" value="patient">
+
+        <input type="submit" value="Login" class="submit-btn" /><br>
+        <h1><span>New user? <a href="{{ url_for('signup') }}">Sign up</a></span></h1>
+      </form>
+    </div>
+
+    <div class="toggle-container">
+      <div class="toggle">
+        <div class="toggle-panel toggle-left">
+          <h1>Welcome Back!</h1>
+          <button class="hidden" id="login">Patient</button>
+          <button class="hidden" id="admin-login-btn-left">Admin Login</button>
+        </div>
+        <div class="toggle-panel toggle-right">
+          <h1>Hello!</h1>
+          <button class="hidden" id="register">Doctor</button>
+          <button class="hidden" id="admin-login-btn-right">Admin Login</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% with messages = get_flashed_messages() %}
+  {% if messages %}
+  <script type="text/javascript">
+    var messages = {{ messages| tojson }};
+    messages.forEach(function (message) {
+      alert(message);
+    });
+  </script>
+  {% endif %}
+  {% endwith %}
+
+  <script src="{{ url_for('static', filename='login/script.js') }}"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      document.getElementById("admin-login-btn-left").addEventListener("click", function () {
+        window.location.href = "{{ url_for('admin_login') }}";
+      });
+      document.getElementById("admin-login-btn-right").addEventListener("click", function () {
+        window.location.href = "{{ url_for('admin_login') }}";
+      });
+    });
+  </script>
+</body>
+
+</html>

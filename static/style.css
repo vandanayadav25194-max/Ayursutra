@@ -1,0 +1,313 @@
+/* ---------------- Global Styles ---------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Open Sans", sans-serif;
+  min-height: 100vh;
+  color: #111111;
+  scroll-behavior: smooth;
+  line-height: 1.6;
+  background: #fff; /* default white for all sections */
+}
+
+/* ---------------- Navbar Premium Upgrade ---------------- */
+.navbar {
+  display: flex;
+  justify-content: flex-start;
+  padding: 1rem 3rem;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(14px);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 3px solid transparent;
+  border-image: linear-gradient(to right, #20b2aa, #0d9488, #f59e0b);
+  border-image-slice: 1;
+}
+
+.nav-links a {
+  margin-left: 6rem; /* space from brand */
+  font-weight: 600;
+  color: #1e293b;
+  text-decoration: none;
+  position: relative;
+  display: inline-flex;
+  align-items: left;
+  gap: 6px;
+  transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  left: 0;
+  bottom: -4px;
+  background: linear-gradient(90deg, #20b2aa, #0d9488);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #0f766e;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* Premium glowing button */
+.nav-buttons .btn-demo {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: white;
+  padding: 0.5rem 1.25rem;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: 0.4s;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.6);
+}
+
+.nav-buttons .btn-demo:hover {
+  background: linear-gradient(135deg, #d97706, #b45309);
+  transform: scale(1.08);
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.8);
+}
+
+.nav-buttons .btn-work {
+  background: linear-gradient(135deg, #0d9488, #0f766e);
+  color: white;
+  padding: 0.5rem 1.25rem;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: 0.4s;
+  box-shadow: 0 0 10px rgba(13, 148, 136, 0.5);
+}
+
+.nav-buttons .btn-work:hover {
+  background: linear-gradient(135deg, #0f766e, #064e47);
+  transform: scale(1.08);
+  box-shadow: 0 0 18px rgba(13, 148, 136, 0.7);
+}
+/* Highlight active section in navbar */
+.nav-links a.active {
+  color: #20b2aa;
+}
+
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* Subtle glowing hover for nav items */
+.nav-links a:hover {
+  color: #0f766e;
+  text-shadow: 0 0 6px rgba(32, 178, 170, 0.6);
+}
+
+/* ---------------- Buttons ---------------- */
+.btn-demo {
+  background-color: #f59e0b;
+  color: white;
+  padding: 0.5rem 1.25rem;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+.btn-demo:hover {
+  background-color: #b45309;
+}
+
+.btn-work {
+  background-color: #0d9488;
+  color: white;
+  padding: 0.5rem 1.25rem;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+.btn-work:hover {
+  background-color: #064e47;
+}
+
+.btn-animate {
+  display: inline-block;
+  padding: 14px 28px;
+  background: white;
+  color: teal;
+  font-weight: bold;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.btn-animate:hover {
+  background: #006666;
+  color: white;
+  transform: scale(1.05);
+}
+
+/* ---------------- Split Hero ---------------- */
+.hero-split {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 80px 10%;
+  min-height: 90vh;
+  background: linear-gradient(135deg, #fbd3e9 0%, #bbcdfb 100%);
+  border-radius: 0 0 30px 30px; /* smooth transition */
+  margin-bottom: 60px;
+}
+
+.hero-left {
+  flex: 1;
+  max-width: 600px;
+}
+
+.hero-tag {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0f766e;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  letter-spacing: 1px;
+}
+
+.hero-heading {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+  color: #111;
+  font-family: "Merriweather", serif;
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  color: #374151;
+  margin-bottom: 2rem;
+}
+
+.hero-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-right img {
+  width: 50%;
+  max-width: 480px;
+  border-radius: 20px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* ---------------- About ---------------- */
+.about {
+  padding: 80px 10%;
+  background: #fff;
+}
+
+.about-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.about-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.about-left img {
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  object-fit: cover;
+}
+
+.about-right {
+  flex: 1;
+}
+
+.about-right h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  color: #0d9488;
+}
+
+.about-right p {
+  font-size: 1.1rem;
+  color: #374151;
+  margin-bottom: 1rem;
+  line-height: 1.8;
+}
+
+/* ---------------- Features ---------------- */
+.features {
+  background: #f9f9f9; /* light gray for contrast */
+  padding: 80px 20px;
+  text-align: center;
+}
+.features h2 {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+  color: #0d9488;
+}
+.feature-grid {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+.feature-card {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  flex: 1 1 280px;
+  max-width: 320px;
+}
+.feature-card h3 {
+  margin-bottom: 10px;
+  color: #20b2aa;
+}
+
+/* ---------------- CTA ---------------- */
+.cta {
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #008080, #004d4d);
+  color: white;
+}
+.cta h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+/* ---------------- Footer ---------------- */
+.footer {
+  background: #111;
+  color: #bbb;
+  text-align: center;
+  padding: 20px;
+  font-size: 0.9rem;
+}
+
+/* ---------------- Animations ---------------- */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 1s forwards;
+}
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ayursutra - Wellness Redefined</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Open+Sans&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="static/style.css" />
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">
+            <svg width="32" height="32" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true">
+                <path
+                    d="M19.08 2h15.811c3.192 0 5.77 2.58 5.77 5.769v15.73m0 13.73v3.481c0 3.19-2.58 5.77-5.77 5.77H19.08m15.73-25.5-15.73 15.73"
+                    stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M35.73 46.89H18.2a6.192 6.192 0 01-6.165-6.063v-25.68a6.193 6.193 0 016.165-6.065h17.53"
+                    stroke="#20b2aa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="logo-text">Ayursutra</span>
+        </div>
+
+        <nav class="nav-links">
+            <a href="{{ url_for('telemedicine') }}"><span>⚡</span> Telemedicine</a>
+            <a href="{{ url_for('patient_scheduling') }}"><span>📅</span> Scheduling</a>
+            <a href="{{ url_for('wearables') }}"><span>📊</span> Feedback</a>
+            <a href="{{ url_for('dosha_checker') }}"><span>🔔</span> Dosha Checker</a>
+            <a href="{{ url_for('contact') }}"><span>📞</span> Contact</a>
+        </nav>
+
+    </header>
+
+    <!-- Hero Split Section -->
+    <section class="hero-split">
+        <div class="hero-left">
+            <p class="hero-tag">🌿 Ancient Wisdom, Modern Care</p>
+            <h1 class="hero-heading">Ayursutra: The Future of Ayurveda</h1>
+            <p class="hero-subtitle">
+                Blending timeless Ayurvedic healing with smart technology.
+                Your journey to balance, health, and inner peace begins here.
+            </p>
+            <a href="#about" class="btn-animate">Discover More</a>
+        </div>
+
+        <div class="hero-right">
+            <img src="https://media.istockphoto.com/id/1351061335/vector/female-doctor-with-blue-tablet-isolated-image-on-green-background-flowers-and-herbs.jpg?s=612x612&w=0&k=20&c=pk06ob79gc_L0eGsuy8fGfmwWEjrrR0Bs6L8Ff1eAv0="
+                alt="Ayurveda Wellness">
+        </div>
+    </section>
+
+    <!-- About Ayurveda -->
+    <section id="about" class="about fade-in">
+        <div class="about-container">
+            <!-- Left Side Images -->
+            <div class="about-left">
+                <img src="https://corporate.cyrilamarchandblogs.com/wp-content/uploads/sites/857/2024/04/Blog-Image166-655x374.png"
+                    alt="Ayurvedic Herbs">
+            </div>
+
+            <!-- Right Side Text -->
+            <div class="about-right">
+                <h2>About Ayursutra</h2>
+                <p>
+                    At <strong>Ayursutra</strong>, we believe true wellness is more than the absence of illness—it’s the
+                    harmony of body, mind, and spirit.
+                    Rooted in the ancient science of Ayurveda, our approach integrates natural therapies, mindful
+                    nutrition, and holistic practices designed for modern lifestyles.
+                </p>
+                <p>
+                    🌱 From healing herbs to personalized treatments, Ayursutra combines tradition and
+                    innovation
+                    to bring you a premium wellness experience that restores balance and vitality.
+                    Our vision is to make Ayurveda accessible, practical, and impactful in today’s fast-paced world.
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Features -->
+    <section id="features" class="features fade-in">
+        <h2>Our Premium Offerings</h2>
+        <p>
+            Every journey at Ayursutra is personalized. Whether you seek detoxification, stress relief, or rejuvenation,
+            our treatments are crafted to align with your unique constitution.
+        </p>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>🌿 Panchakarma Detox</h3>
+                <p>A complete body reset using ancient purification methods to restore natural balance.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🧘 Mindful Living</h3>
+                <p>Guided meditation and yoga sessions to calm the mind and energize the spirit.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🍵 Ayurvedic Nutrition</h3>
+                <p>Personalized diet recommendations rooted in Ayurvedic science for optimal health.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="cta" class="cta fade-in">
+        <h2>Begin Your Wellness Journey Today</h2>
+        <p>Experience the premium Ayursutra way — a perfect balance of science, nature, and tradition.</p>
+
+    </section>
+
+</body>
+
+</html>
